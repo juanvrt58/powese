@@ -1,0 +1,806 @@
+<!-- =========================
+producto.html (VERSIÓN ESPECIAL · E-commerce / Producto premium)
+- Diseño distinto y con personalidad (más “marca”, más comercial)
+- Mucha info inventada (placeholder profesional)
+- Botón flotante Volver + WhatsApp
+- CTA Comprar + formulario + FAQ + reseñas + garantías + comparativa
+- Imágenes desde internet (Unsplash)
+========================= -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NordBottle Pro | Botella térmica premium</title>
+  <meta name="description" content="Botella térmica premium (demo). Mantén tu bebida fría o caliente por horas. Compra directa o consulta por WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Personalidad: e-commerce moderno, limpio, con acento eléctrico */
+      --bg:#0b1224;
+      --bg2:#0f1a33;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --line: rgba(255,255,255,.14);
+
+      --primary:#6ee7ff;        /* acento “tech” */
+      --primary2:#a78bfa;       /* acento secundario */
+      --good:#34d399;
+      --warn:#fbbf24;
+
+      --shadow: 0 20px 70px rgba(0,0,0,.35);
+      --shadow2: 0 10px 30px rgba(0,0,0,.28);
+      --radius: 18px;
+      --radius2: 28px;
+
+      --wa:#25D366;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 10% -10%, rgba(110,231,255,.18), transparent 62%),
+        radial-gradient(860px 520px at 90% 0%, rgba(167,139,250,.16), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1140px, 92vw); margin:0 auto;}
+    .muted{color:var(--muted)}
+    .small{font-size:12px;color:var(--muted)}
+    .divider{height:1px;background:var(--line);margin:18px 0;}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:60;
+      background: rgba(11,18,36,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar__inner{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 0;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:42px;height:42px;border-radius:16px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(110,231,255,1), rgba(167,139,250,1));
+      color:#0b1224;
+      font-weight:1000;
+      box-shadow: var(--shadow2);
+      font-family: Space Grotesk, Inter, sans-serif;
+      letter-spacing:.4px;
+    }
+    .brand__name{
+      font-family: Space Grotesk, Inter, sans-serif;
+      font-weight:700;
+      letter-spacing:-.3px;
+    }
+    .brand__tag{font-size:12px;color:var(--muted)}
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .nav a{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      font-weight:900;
+      font-size:13px;
+      color:var(--muted);
+      transition: background .18s ease, transform .08s ease;
+    }
+    .nav a:hover{background: rgba(255,255,255,.10)}
+    .nav a:active{transform: translateY(1px)}
+    @media (max-width: 980px){ .nav{display:none;} }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:1000;
+      cursor:pointer;
+      transition: transform .08s ease, background .18s ease, filter .18s ease;
+    }
+    .btn:hover{background: rgba(255,255,255,.10)}
+    .btn:active{transform: translateY(1px)}
+    .btn--primary{
+      border-color: rgba(110,231,255,.40);
+      background: linear-gradient(135deg, rgba(110,231,255,.95), rgba(167,139,250,.92));
+      color:#0b1224;
+      box-shadow: 0 18px 55px rgba(110,231,255,.14);
+    }
+    .btn--soft{
+      background: rgba(110,231,255,.10);
+      border-color: rgba(110,231,255,.25);
+    }
+    .btn--ghost{background: transparent}
+
+    /* Floating actions */
+    .floatStack{
+      position:fixed; right:16px; bottom:16px;
+      display:flex; flex-direction:column; gap:10px;
+      z-index:999;
+    }
+    .fab{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.10);
+      box-shadow: var(--shadow2);
+      font-weight:1000;
+      cursor:pointer;
+      user-select:none;
+    }
+    .fab:hover{background: rgba(255,255,255,.14)}
+    .fab__icon{
+      width:28px;height:28px;border-radius:999px;
+      display:grid;place-items:center;font-weight:1000;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.10);
+    }
+    .fab--wa{
+      background: var(--wa);
+      color:#062a16;
+      border-color: rgba(0,0,0,.06);
+    }
+    .fab--wa .fab__icon{
+      background: rgba(255,255,255,.85);
+      color:#0b1224;
+      border-color: rgba(0,0,0,.08);
+    }
+
+    /* Layout */
+    main{padding: 26px 0 110px;}
+    .hero{
+      padding: 16px 0 8px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap:16px;
+      align-items:start;
+      margin-top:16px;
+    }
+    @media (max-width: 980px){ .heroGrid{grid-template-columns:1fr;} }
+    .headline{
+      font-family: Space Grotesk, Inter, sans-serif;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.02;
+      letter-spacing:-1px;
+      margin:10px 0 10px;
+    }
+    .subhead{margin:0; font-size:16px; color:var(--muted); max-width: 62ch;}
+    .pillRow{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0;}
+    .chip{
+      padding:7px 11px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      font-weight:1000;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .card{
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow2);
+      padding:18px;
+    }
+    .cardLite{
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      padding:18px;
+    }
+
+    /* Media */
+    .mediaCard{
+      border-radius: var(--radius2);
+      overflow:hidden;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+    }
+    .mediaCard img{width:100%; height:380px; object-fit:cover; display:block;}
+    .mediaCard figcaption{padding:10px 12px; font-size:12px; color:var(--muted);}
+    @media (max-width: 980px){ .mediaCard img{height:260px;} }
+
+    /* Pricing */
+    .priceRow{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:10px;}
+    .priceRow strong{
+      font-family: Space Grotesk, Inter, sans-serif;
+      font-size: 36px;
+      letter-spacing:-.8px;
+      color: var(--text);
+    }
+    .strike{color: rgba(234,240,255,.55); text-decoration: line-through; font-weight:900;}
+    .tag{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(110,231,255,.35);
+      background: rgba(110,231,255,.10);
+      color: rgba(234,240,255,.92);
+      font-weight:1000;
+      font-size:12px;
+    }
+
+    /* Feature grid */
+    .grid3{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:14px;}
+    .grid2b{display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-top:14px;}
+    @media (max-width: 980px){ .grid3{grid-template-columns:1fr;} .grid2b{grid-template-columns:1fr;} }
+
+    .list{margin:12px 0 0; padding-left:18px; color:var(--muted);}
+    .list li{margin:8px 0}
+
+    /* Trust row */
+    .trustRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    .trust{
+      flex:1 1 200px;
+      padding:12px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+    }
+    .trust b{display:block; font-size:12px; color:rgba(234,240,255,.80)}
+    .trust span{display:block; font-weight:1000; margin-top:2px}
+
+    /* Comparison table */
+    .tableWrap{overflow:auto; border-radius: 18px; border:1px solid var(--line); background: rgba(255,255,255,.05);}
+    table{width:100%; border-collapse:collapse; min-width: 680px;}
+    th,td{padding:12px 12px; border-bottom:1px solid var(--line); text-align:left; font-size:13px; color:var(--muted);}
+    th{color: rgba(234,240,255,.88); font-weight:1000; background: rgba(255,255,255,.06);}
+    td b{color: rgba(234,240,255,.92)}
+    .ok{color: var(--good); font-weight:1000;}
+    .no{color: rgba(234,240,255,.45); font-weight:1000;}
+
+    /* Form */
+    .formGrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+    @media (max-width: 980px){ .formGrid{grid-template-columns:1fr;} }
+    .field{display:flex; flex-direction:column; gap:6px;}
+    label{font-size:12px; font-weight:1000; color: rgba(234,240,255,.75)}
+    input, textarea, select{
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font: inherit;
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    input::placeholder, textarea::placeholder{color: rgba(234,240,255,.45)}
+    .formActions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+
+    /* FAQ */
+    details{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow2);
+    }
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:1000; color: rgba(234,240,255,.92)}
+    details p{color:var(--muted); margin:10px 0 0}
+
+    /* Footer */
+    footer{padding: 22px 0 40px; color: var(--muted);}
+    .footGrid{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;}
+    .footPills{display:flex; gap:8px; flex-wrap:wrap;}
+    .footPills span{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      font-weight:1000;
+      font-size:12px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="logo">NB</div>
+        <div>
+          <div class="brand__name">NordBottle Pro <span class="muted">· demo</span></div>
+          <div class="brand__tag">Hidratación premium sin plástico · frío/calor por horas</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación">
+        <a href="#beneficios">Beneficios</a>
+        <a href="#detalles">Detalles</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#comprar">Comprar</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating actions -->
+  <div class="floatStack" aria-label="Acciones rápidas">
+    <button class="fab" id="backBtn" type="button" title="Volver a la web anterior">
+     <a href="../index.html"> <span class="fab__icon">←</span> Volver</a>
+    </button>
+  
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="pillRow">
+          <span class="chip">Acero inoxidable 18/8 (demo)</span>
+          <span class="chip">Libre de BPA</span>
+          <span class="chip">Garantía 30 días (demo)</span>
+        </div>
+
+        <div class="heroGrid">
+          <div class="card">
+            <h1 class="headline">Frío o calor por horas. Cero fugas. Cero plástico.</h1>
+            <p class="subhead">
+              NordBottle Pro es la botella térmica premium para trabajo, gym o viajes.
+              Diseño minimalista, desempeño real, compra directa.
+            </p>
+
+            <div class="priceRow">
+              <strong>$19.990</strong>
+              <span class="strike">$29.990</span>
+              <span class="tag">Oferta lanzamiento · demo</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="trustRow">
+              <div class="trust"><b>Envío</b><span>Rápido y con tracking</span></div>
+              <div class="trust"><b>Pago</b><span>Link seguro / transferencia</span></div>
+              <div class="trust"><b>Garantía</b><span>30 días “pruébala”</span></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="formActions">
+              <a class="btn btn--primary" id="buyBtn" href="#">Comprar ahora</a>
+              <a class="btn btn--soft" href="#comprar">Ver opciones</a>
+              <a class="btn btn--ghost" href="#beneficios">Por qué conviene</a>
+            </div>
+
+            <p class="small" style="margin-top:12px;">
+              *Producto inventado para demo. No es una tienda real.
+            </p>
+          </div>
+
+          <figure class="mediaCard">
+            <img
+              src="https://images.unsplash.com/photo-1526406915894-7bcd65f60845?auto=format&fit=crop&w=1600&q=80"
+              alt="Botella térmica premium"
+              loading="lazy"
+            />
+            <figcaption>Imagen referencial estilo e-commerce premium.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios">
+      <div class="container">
+        <div class="card">
+          <h2 style="margin:0; font-family:Space Grotesk, Inter, sans-serif; letter-spacing:-.5px;">Beneficios que se sienten</h2>
+          <p class="muted" style="margin-top:8px;">
+            Copy corto, directo. Esto es lo que la gente compra: resultados, no características.
+          </p>
+
+          <div class="grid3">
+            <div class="cardLite">
+              <h3 style="margin:0 0 6px;">❄️ Frío por horas</h3>
+              <p class="muted" style="margin:0;">Ideal para días largos o calor de verano (demo).</p>
+              <ul class="list">
+                <li>Hielo dura “mucho” (demo)</li>
+                <li>Sin sabor a plástico</li>
+              </ul>
+            </div>
+            <div class="cardLite">
+              <h3 style="margin:0 0 6px;">🔥 Calor estable</h3>
+              <p class="muted" style="margin:0;">Café o té sin sorpresa fría al medio día.</p>
+              <ul class="list">
+                <li>Tapa hermética</li>
+                <li>Exterior no se calienta (demo)</li>
+              </ul>
+            </div>
+            <div class="cardLite">
+              <h3 style="margin:0 0 6px;">🧼 Fácil de limpiar</h3>
+              <p class="muted" style="margin:0;">Diseño pensado para uso diario.</p>
+              <ul class="list">
+                <li>Boca amplia</li>
+                <li>Sin olor residual (demo)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid2b">
+            <figure class="mediaCard" style="margin:0;">
+              <img
+                src="https://images.unsplash.com/photo-1542444459-db63c7f96a6e?auto=format&fit=crop&w=1600&q=80"
+                alt="Lifestyle producto"
+                loading="lazy"
+              />
+              <figcaption>La foto vende. El copy cierra.</figcaption>
+            </figure>
+
+            <div class="cardLite">
+              <h3 style="margin:0 0 10px;">Señales de marca (demo)</h3>
+              <div class="grid3" style="grid-template-columns:1fr 1fr 1fr;">
+                <div class="cardLite" style="box-shadow:none;">
+                  <b>Material</b><div class="small">Acero 18/8</div>
+                </div>
+                <div class="cardLite" style="box-shadow:none;">
+                  <b>Libre BPA</b><div class="small">Sin plástico</div>
+                </div>
+                <div class="cardLite" style="box-shadow:none;">
+                  <b>Garantía</b><div class="small">30 días</div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <h3 style="margin:0 0 10px;">Marcas (demo)</h3>
+              <div class="trustRow">
+                <div class="trust"><b>Nord Studio</b><span>Diseño</span></div>
+                <div class="trust"><b>UrbanGoods</b><span>Distribución</span></div>
+                <div class="trust"><b>MonoLab</b><span>Calidad</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETALLES -->
+    <section id="detalles">
+      <div class="container grid2b">
+        <div class="card">
+          <h2 style="margin:0; font-family:Space Grotesk, Inter, sans-serif; letter-spacing:-.5px;">Detalles técnicos (demo)</h2>
+          <ul class="list">
+            <li><b>Capacidad:</b> 650 ml</li>
+            <li><b>Material:</b> Acero inoxidable 18/8</li>
+            <li><b>Sellado:</b> anti-fuga</li>
+            <li><b>Uso:</b> frío/calor</li>
+            <li><b>Incluye:</b> tapa sport + tapa clásica (demo)</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <h3 style="margin:0 0 8px;">¿Qué llega en la caja? (demo)</h3>
+          <div class="grid3">
+            <div class="cardLite">
+              <b>Botella</b><div class="small">NordBottle Pro</div>
+            </div>
+            <div class="cardLite">
+              <b>2 tapas</b><div class="small">Sport + clásica</div>
+            </div>
+            <div class="cardLite">
+              <b>Manual</b><div class="small">Cuidado y limpieza</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0; font-family:Space Grotesk, Inter, sans-serif; letter-spacing:-.5px;">Reseñas (inventadas)</h2>
+          <div class="divider"></div>
+
+          <div class="grid3">
+            <div class="cardLite">
+              <p style="margin:0; font-weight:1000;">“Se nota la calidad. Cero fugas en la mochila.”</p>
+              <p class="muted" style="margin:6px 0 0;">— Vale, Providencia</p>
+            </div>
+            <div class="cardLite">
+              <p style="margin:0; font-weight:1000;">“Compré por el diseño. Me quedé por el rendimiento.”</p>
+              <p class="muted" style="margin:6px 0 0;">— Nico, Ñuñoa</p>
+            </div>
+            <div class="cardLite">
+              <p style="margin:0; font-weight:1000;">“Café caliente horas. En serio.”</p>
+              <p class="muted" style="margin:6px 0 0;">— Camila, Las Condes</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="muted">
+            Nota demo: reseñas cortas + ubicación = confianza rápida. En el proyecto real, se puede integrar con capturas o links.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARATIVA -->
+    <section id="comparativa">
+      <div class="container">
+        <div class="card">
+          <h2 style="margin:0; font-family:Space Grotesk, Inter, sans-serif; letter-spacing:-.5px;">Comparativa rápida</h2>
+          <p class="muted" style="margin-top:8px;">
+            Una tabla simple ayuda a decidir sin pensar demasiado.
+          </p>
+
+          <div class="divider"></div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>NordBottle Pro</th>
+                  <th>Botella genérica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Anti-fuga real</td>
+                  <td class="ok">Sí</td>
+                  <td class="no">A veces</td>
+                </tr>
+                <tr>
+                  <td>Material premium</td>
+                  <td class="ok">Acero 18/8</td>
+                  <td class="no">Variable</td>
+                </tr>
+                <tr>
+                  <td>Frío/Calor</td>
+                  <td class="ok">Estable</td>
+                  <td class="no">Inconsistente</td>
+                </tr>
+                <tr>
+                  <td>Garantía</td>
+                  <td class="ok">30 días</td>
+                  <td class="no">No clara</td>
+                </tr>
+                <tr>
+                  <td>Diseño</td>
+                  <td class="ok">Minimal premium</td>
+                  <td class="no">Básico</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="formActions">
+            <a class="btn btn--primary" href="#comprar">Quiero la Pro</a>
+            <a class="btn btn--soft" id="ctaWa" href="#">Preguntar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPRAR -->
+    <section id="comprar">
+      <div class="container">
+        <div class="card">
+          <h2 style="margin:0; font-family:Space Grotesk, Inter, sans-serif; letter-spacing:-.5px;">Compra en 1 minuto</h2>
+          <p class="muted" style="margin-top:8px;">
+            Botón de compra + alternativa WhatsApp + formulario = capturas al que compra y al que duda.
+          </p>
+
+          <div class="grid2b">
+            <div class="cardLite">
+              <h3 style="margin:0 0 10px;">Elige tu color (demo)</h3>
+              <div class="grid3">
+                <div class="cardLite" style="box-shadow:none;">
+                  <b>Negro</b><div class="small">Mate</div>
+                </div>
+                <div class="cardLite" style="box-shadow:none;">
+                  <b>Blanco</b><div class="small">Minimal</div>
+                </div>
+                <div class="cardLite" style="box-shadow:none;">
+                  <b>Azul</b><div class="small">Ocean</div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="priceRow">
+                <strong>$19.990</strong>
+                <span class="tag">Envío rápido · demo</span>
+              </div>
+
+              <div class="formActions" style="margin-top:14px;">
+                <a class="btn btn--primary" id="buyBtn2" href="#">Comprar ahora</a>
+                <a class="btn btn--soft" id="payLinkBtn" href="#">Pedir link de pago</a>
+              </div>
+
+              <p class="small" style="margin-top:12px;">
+                Demo: “Pedir link de pago” funciona excelente para ventas por Ads/Instagram.
+              </p>
+            </div>
+
+            <div class="cardLite">
+              <h3 style="margin:0 0 10px;">¿Tienes dudas? Te respondemos rápido</h3>
+
+              <form id="form-producto">
+                <div class="formGrid">
+                  <div class="field">
+                    <label for="p-nombre">Nombre</label>
+                    <input id="p-nombre" name="nombre" placeholder="Tu nombre" required />
+                  </div>
+                  <div class="field">
+                    <label for="p-whats">WhatsApp</label>
+                    <input id="p-whats" name="whats" placeholder="+56 9 XXXX XXXX" required />
+                  </div>
+                  <div class="field">
+                    <label for="p-color">Color</label>
+                    <select id="p-color" name="color">
+                      <option>Negro</option><option>Blanco</option><option>Azul</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="p-cant">Cantidad</label>
+                    <select id="p-cant" name="cantidad">
+                      <option>1</option><option>2</option><option>3+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:12px;">
+                  <label for="p-msg">Mensaje</label>
+                  <textarea id="p-msg" name="msg" placeholder="Escribe tu pregunta o pide link de pago"></textarea>
+                </div>
+
+                <div class="formActions">
+                  <button class="btn btn--primary" type="submit">Enviar por WhatsApp</button>
+                  <button class="btn btn--ghost" type="reset">Limpiar</button>
+                </div>
+              </form>
+
+              <div class="divider"></div>
+
+              <figure class="mediaCard" style="margin:0;">
+                <img
+                  src="https://images.unsplash.com/photo-1556228724-4b3f8d5d6f98?auto=format&fit=crop&w=1600&q=80"
+                  alt="Producto lifestyle"
+                  loading="lazy"
+                />
+                <figcaption>La segunda imagen reduce incertidumbre y sube conversiones.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="card">
+          <h2 style="margin:0; font-family:Space Grotesk, Inter, sans-serif; letter-spacing:-.5px;">Preguntas frecuentes</h2>
+          <p class="muted" style="margin-top:8px;">FAQ = menos dudas = más compra.</p>
+
+          <div class="divider"></div>
+
+          <details>
+            <summary>¿Cuánto demora el envío?</summary>
+            <p>Demo: 24–72 horas en RM y 2–5 días hábiles regiones (según courier).</p>
+          </details>
+          <details>
+            <summary>¿Cómo funciona la garantía?</summary>
+            <p>Demo: 30 días para cambios por falla o devolución si no cumple lo prometido.</p>
+          </details>
+          <details>
+            <summary>¿Aceptan transferencia?</summary>
+            <p>Demo: sí. Y también link de pago para tarjeta.</p>
+          </details>
+          <details>
+            <summary>¿Puedo comprar más de una?</summary>
+            <p>Demo: sí. Hay descuento por 2+ unidades (opcional).</p>
+          </details>
+
+          <div class="divider"></div>
+
+          <div class="formActions">
+            <a class="btn btn--primary" href="#comprar">Comprar ahora</a>
+            <a class="btn btn--soft" id="ctaWa2" href="#">Hablar por WhatsApp</a>
+          </div>
+
+          <p class="small" style="margin-top:12px;">
+            *Contenido inventado. Demo diseñada para mostrar estructura e-commerce de alta conversión.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footGrid">
+        <div>
+          <b>NordBottle Pro · demo</b>
+          <div class="small">Estructura lista para ads/IG/FB · minimal + fuerte.</div>
+        </div>
+        <div class="footPills">
+          <span>Oferta</span>
+          <span>Garantía</span>
+          <span>Compra simple</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ===== CONFIG =====
+    const PREVIOUS_SITE_URL = "../index.html";
+    const WHATSAPP_NUMBER = ""; // 56 + número, sin +, sin espacios
+
+    const waBtn = document.getElementById("waBtn");
+    const backBtn = document.getElementById("backBtn");
+    const buyBtn = document.getElementById("buyBtn");
+    const buyBtn2 = document.getElementById("buyBtn2");
+    const payLinkBtn = document.getElementById("payLinkBtn");
+    const ctaWa = document.getElementById("ctaWa");
+    const ctaWa2 = document.getElementById("ctaWa2");
+
+    function waLink(text){
+      if(!WHATSAPP_NUMBER || WHATSAPP_NUMBER.includes("X")) return "#";
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    const DEFAULT_TEXT = "Hola, vi el demo NordBottle Pro. Quiero comprar. Envíame link de pago y stock.";
+    waBtn.href = waLink(DEFAULT_TEXT);
+    ctaWa.href = waLink("Hola, tengo una duda por NordBottle Pro (demo).");
+    ctaWa2.href = waLink("Hola, quiero comprar NordBottle Pro (demo). Envíame link de pago.");
+
+    backBtn.addEventListener("click", ()=>{
+      if (document.referrer) window.location.href = document.referrer;
+      else if (history.length > 1) history.back();
+      else window.location.href = PREVIOUS_SITE_URL;
+    });
+
+    function openWA(msg){
+      const url = waLink(msg);
+      if(url === "#") return alert("Configura WHATSAPP_NUMBER en el script.");
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    buyBtn.addEventListener("click", (e)=>{ e.preventDefault(); openWA("Hola, quiero comprar NordBottle Pro (demo). Envíame link de pago y opciones de envío."); });
+    buyBtn2.addEventListener("click", (e)=>{ e.preventDefault(); openWA("Hola, quiero comprar NordBottle Pro (demo). Envíame link de pago."); });
+    payLinkBtn.addEventListener("click", (e)=>{ e.preventDefault(); openWA("Hola, envíame el link de pago para NordBottle Pro (demo)."); });
+
+    const form = document.getElementById("form-producto");
+    form.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const d = new FormData(form);
+      const msg = [
+        "Hola, tengo una consulta (demo NordBottle Pro).",
+        "",
+        `Nombre: ${d.get("nombre")||""}`,
+        `WhatsApp: ${d.get("whats")||""}`,
+        `Color: ${d.get("color")||""}`,
+        `Cantidad: ${d.get("cantidad")||""}`,
+        `Mensaje: ${d.get("msg")||""}`
+      ].join("\\n");
+      openWA(msg);
+    });
+  </script>
+</body>
+</html>
